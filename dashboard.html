@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Sentinel | Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slateNight: '#0f172a'
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+</head>
+<body class="bg-slateNight text-slate-100 min-h-screen">
+  <div class="flex min-h-screen">
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-72 bg-slate-800 border-r border-slate-700 p-6 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="h-11 w-11 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center">
+          <iconify-icon icon="heroicons:shield-check-solid" class="text-sky-300 text-2xl"></iconify-icon>
+        </div>
+        <div>
+          <h2 class="font-bold">Sentinel</h2>
+          <p class="text-xs text-slate-400">SOC Monitoramento</p>
+        </div>
+      </div>
+      <nav class="space-y-2 text-sm">
+        <a href="dashboard.html" class="flex items-center gap-2 rounded-xl bg-sky-500/10 text-sky-300 px-4 py-3 border border-sky-500/20"><iconify-icon icon="heroicons:chart-bar"></iconify-icon> Dashboard</a>
+        <a href="cameras.html" class="flex items-center gap-2 rounded-xl px-4 py-3 hover:bg-slate-700 transition"><iconify-icon icon="heroicons:video-camera"></iconify-icon> Câmeras</a>
+        <a href="monitoramento.html" class="flex items-center gap-2 rounded-xl px-4 py-3 hover:bg-slate-700 transition"><iconify-icon icon="heroicons:bell-alert"></iconify-icon> Monitoramento</a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 md:ml-0">
+      <header class="sticky top-0 z-30 backdrop-blur bg-slate-900/80 border-b border-slate-700 px-4 md:px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button id="menuButton" class="md:hidden h-10 w-10 rounded-lg border border-slate-700 flex items-center justify-center">
+            <iconify-icon icon="heroicons:bars-3"></iconify-icon>
+          </button>
+          <div>
+            <h1 class="font-semibold text-lg">Dashboard de Segurança</h1>
+            <p class="text-xs text-slate-400">Visão geral operacional em tempo real</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="topbarUser" class="hidden sm:inline text-sm text-slate-300"></span>
+          <button id="logoutButton" class="bg-rose-500/90 hover:bg-rose-400 text-white rounded-lg px-4 py-2 text-sm font-medium transition">Logout</button>
+        </div>
+      </header>
+
+      <main class="p-4 md:p-8 space-y-6">
+        <section class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <article class="bg-slate-800 border border-slate-700 rounded-2xl p-5 hover:-translate-y-1 transition duration-300">
+            <p class="text-slate-400 text-sm">Status do Sistema</p>
+            <h3 id="systemStatus" class="text-2xl font-bold mt-2">Ativo</h3>
+            <p class="text-emerald-400 text-xs mt-2">Operação estável</p>
+          </article>
+          <article class="bg-slate-800 border border-slate-700 rounded-2xl p-5 hover:-translate-y-1 transition duration-300">
+            <p class="text-slate-400 text-sm">Câmeras Online</p>
+            <h3 id="cameraCount" class="text-2xl font-bold mt-2">12</h3>
+            <p class="text-sky-400 text-xs mt-2">de 14 dispositivos</p>
+          </article>
+          <article class="bg-slate-800 border border-slate-700 rounded-2xl p-5 hover:-translate-y-1 transition duration-300">
+            <p class="text-slate-400 text-sm">Alarmes Ativos</p>
+            <h3 id="activeAlarms" class="text-2xl font-bold mt-2">2</h3>
+            <p class="text-amber-400 text-xs mt-2">Aguardando tratativa</p>
+          </article>
+          <article class="bg-slate-800 border border-slate-700 rounded-2xl p-5 hover:-translate-y-1 transition duration-300">
+            <p class="text-slate-400 text-sm">Último Evento</p>
+            <h3 id="lastEvent" class="text-lg font-semibold mt-2">Movimento detectado</h3>
+            <p class="text-slate-400 text-xs mt-2">há 1 minuto</p>
+          </article>
+        </section>
+
+        <section class="grid lg:grid-cols-3 gap-4">
+          <article class="lg:col-span-2 bg-slate-800 border border-slate-700 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-semibold">Estado Operacional</h2>
+              <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Monitoramento Online</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-slate-700 p-4 bg-slate-900/40">
+                <p class="text-sm text-slate-400 mb-2">Modo do sistema</p>
+                <button id="armToggle" class="w-full rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 py-2 font-medium">Sistema Armado</button>
+              </div>
+              <div class="rounded-xl border border-slate-700 p-4 bg-slate-900/40">
+                <p class="text-sm text-slate-400 mb-2">Conexão VPN</p>
+                <p class="text-lg font-semibold text-emerald-300 flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> Conectada</p>
+                <p id="latencyIndicator" class="text-xs text-slate-400 mt-2">Latência: 27ms</p>
+              </div>
+            </div>
+          </article>
+          <article class="bg-slate-800 border border-slate-700 rounded-2xl p-6">
+            <h2 class="font-semibold mb-4">Usuário logado</h2>
+            <p id="profileEmail" class="text-slate-300"></p>
+            <p class="text-xs text-slate-400 mt-2">Perfil: Administrador</p>
+            <a href="monitoramento.html" class="mt-6 inline-flex items-center gap-2 text-sky-300 text-sm hover:text-sky-200 transition">
+              Ver monitoramento
+              <iconify-icon icon="heroicons:arrow-right"></iconify-icon>
+            </a>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>
