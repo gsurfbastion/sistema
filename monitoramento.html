@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Sentinel | Monitoramento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+  <style>
+    @keyframes softBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .55; }
+    }
+    .critical-blink { animation: softBlink 1.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <div class="flex min-h-screen">
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-72 bg-slate-800 border-r border-slate-700 p-6 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="h-11 w-11 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center">
+          <iconify-icon icon="heroicons:shield-check-solid" class="text-sky-300 text-2xl"></iconify-icon>
+        </div>
+        <div>
+          <h2 class="font-bold">Sentinel</h2>
+          <p class="text-xs text-slate-400">SOC Monitoramento</p>
+        </div>
+      </div>
+      <nav class="space-y-2 text-sm">
+        <a href="dashboard.html" class="flex items-center gap-2 rounded-xl px-4 py-3 hover:bg-slate-700 transition"><iconify-icon icon="heroicons:chart-bar"></iconify-icon> Dashboard</a>
+        <a href="cameras.html" class="flex items-center gap-2 rounded-xl px-4 py-3 hover:bg-slate-700 transition"><iconify-icon icon="heroicons:video-camera"></iconify-icon> Câmeras</a>
+        <a href="monitoramento.html" class="flex items-center gap-2 rounded-xl bg-sky-500/10 text-sky-300 px-4 py-3 border border-sky-500/20"><iconify-icon icon="heroicons:bell-alert"></iconify-icon> Monitoramento</a>
+      </nav>
+    </aside>
+
+    <div class="flex-1">
+      <header class="sticky top-0 z-30 backdrop-blur bg-slate-900/80 border-b border-slate-700 px-4 md:px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button id="menuButton" class="md:hidden h-10 w-10 rounded-lg border border-slate-700 flex items-center justify-center">
+            <iconify-icon icon="heroicons:bars-3"></iconify-icon>
+          </button>
+          <div>
+            <h1 class="font-semibold text-lg">Monitoramento de Alarmes</h1>
+            <p class="text-xs text-slate-400">Eventos em tempo real simulados</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="clearEvents" class="bg-slate-700 hover:bg-slate-600 rounded-lg px-4 py-2 text-sm transition">Limpar eventos</button>
+          <button id="logoutButton" class="bg-rose-500/90 hover:bg-rose-400 text-white rounded-lg px-4 py-2 text-sm font-medium transition">Logout</button>
+        </div>
+      </header>
+
+      <main class="p-4 md:p-8">
+        <section id="eventsList" class="space-y-3"></section>
+      </main>
+    </div>
+  </div>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
